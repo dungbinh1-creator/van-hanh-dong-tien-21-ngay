@@ -109,6 +109,7 @@ var EMAILS = {
         // Bước 4: quà + workbook
         + '<h3 style="color:#0B2A5B;margin:22px 0 6px">④ Nhận quà đồng hành</h3>'
         + '<p style="margin:0 0 6px">📘 <b>Workbook Bản Đồ Dòng Tiền</b></p>'
+        + '<p style="margin:0 0 6px">📚 <b>Kèm sách Khai Vấn Nhân Mệnh cho mỗi học viên K02</b></p>'
         + '<p style="margin:0 0 6px">💪 <b>Luyện nội lực cùng chuyên gia mỗi ngày</b> <span style="font-size:13px;color:#6b7280">(Ban tổ chức sẽ thông báo trong khóa học)</span></p>'
         + '<p style="margin:0 0 8px">🎁 <b>3 phần quà</b>: Bộ công cụ, Ebook và Sổ thực hành</p>'
         + '<p><a href="' + QUA.workbook + '" style="' + BTN_ + '">📘 Tải Workbook</a> &nbsp; '
