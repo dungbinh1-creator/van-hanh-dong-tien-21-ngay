@@ -10,7 +10,7 @@ window.WIF_CONFIG = {
     holder: 'HOANG THU HA'
   },
   courses: {
-    '21': { code: 'WIF21', name: 'Bản Đồ Dòng Tiền', price: 2499000 },
+    '21': { code: 'WIF21', name: 'Bản Đồ Dòng Tiền', price: 3890000 }, // K02: một giá duy nhất
     '2':  { code: 'WIF02', name: 'Kích Hoạt Dòng Tiền', price: 199000 }
   },
   zalo: 'https://zalo.me/g/sk6vnppwxvvmqpdhlngc',
@@ -19,11 +19,11 @@ window.WIF_CONFIG = {
   // Lớp đang mở. Phải khớp với LAUNCH trong google-apps-script/Code.gs.
   launch: {
     course: '21',
-    start: '2026-11-23T20:00:00+07:00', // Giờ khai giảng, sau mốc này chỉ nhận đăng ký chờ lớp sau
-    earlySeats: 30,
-    fullPrice: 3890000,
-    // Khai giảng 23/11 + 9 buổi Zoom 25/11–14/12 (khớp lịch app K21-01): thứ Hai, Tư, Sáu, 20h00–22h00
-    calendar: { title: 'Bản Đồ Dòng Tiền · Buổi học Zoom', startUtc: '20261123T130000Z', endUtc: '20261123T150000Z', rrule: 'FREQ=WEEKLY;BYDAY=MO,WE,FR;COUNT=10' }
+    start: '2027-01-06T20:00:00+07:00', // Giờ khai giảng K02, sau mốc này chỉ nhận đăng ký chờ lớp sau
+    earlySeats: 0,       // K02 bỏ suất ưu đãi
+    fullPrice: 3890000,  // Bằng price: mọi trạng thái đều 3.890.000đ
+    // K02: 10 buổi Zoom 20h00–22h00 tối thứ Tư, 6/1–17/3/2027, nghỉ Tết tối 10/2/2027
+    calendar: { title: 'Bản Đồ Dòng Tiền · Buổi học Zoom', startUtc: '20270106T130000Z', endUtc: '20270106T150000Z', rrule: 'FREQ=WEEKLY;BYDAY=WE;COUNT=11', exdate: '20270210T130000Z' }
   },
   pollEveryMs: 6000,
   pollForMs: 30 * 60 * 1000

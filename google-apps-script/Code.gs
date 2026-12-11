@@ -43,25 +43,25 @@ var REGISTER_EMAIL = {
 };
 
 var COURSES = {
-  WIF21: { name: 'Bản Đồ Dòng Tiền', price: 2499000 },
+  WIF21: { name: 'Bản Đồ Dòng Tiền', price: 3890000 }, // K02: một giá duy nhất
   WIF02: { name: 'Kích Hoạt Dòng Tiền',        price: 199000 }
 };
 
-// Lớp khoá 21 ngày đang mở. Phải khớp với launch trong assets/register.js.
+// Lớp khoá 10 tuần (K02) đang mở. Phải khớp với launch trong assets/register.js.
 var LAUNCH = {
   code: 'WIF21',
-  start: new Date('2026-11-23T20:00:00+07:00'), // Sau mốc này, đăng ký mới ghi "Chờ lớp sau"
-  earlySeats: 30,                                // Số suất giá ưu đãi, đếm theo đơn "Đã thanh toán"
-  fullPrice: 3890000                             // Giá khi đã hết suất ưu đãi
+  start: new Date('2027-01-06T20:00:00+07:00'), // Khai giảng K02. Sau mốc này, đăng ký mới ghi "Chờ lớp sau"
+  earlySeats: 0,                                 // K02 bỏ suất ưu đãi
+  fullPrice: 3890000                             // Bằng giá WIF21: mọi đơn đều 3.890.000đ
 };
 
-// Thông tin lớp gửi trong email xác nhận khoá 21 ngày.
+// Thông tin lớp gửi trong email xác nhận khoá 10 tuần.
 // Khi link còn trống, hệ thống KHÔNG gửi email và ghi "Chưa có link Zoom" vào cột Email xác nhận.
 var ZOOM = {
   link: '',      // Link phòng Zoom, ví dụ https://us02web.zoom.us/j/...
   meetingId: '', // Không bắt buộc
   passcode: '',  // Không bắt buộc
-  schedule: '20h00 đến 22h00 tối thứ Hai, thứ Tư, thứ Sáu. Khai giảng thứ Hai 23/11/2026, 9 buổi học: 25, 27, 30/11 và 2, 4, 7, 9, 11, 14/12/2026'
+  schedule: '20h00 đến 22h00 tối thứ Tư hằng tuần, 10 buổi. Khai giảng thứ Tư 6/1/2027. Lịch học: 6, 13, 20, 27/1; 3/2; nghỉ Tết tối 10/2; 17, 24/2; 3, 10, 17/3/2027'
 };
 
 // Học viên khoá 21 ngày vào app + link Zoom RIÊNG (Sếp Dũng duyệt 17/11/2026).
@@ -108,7 +108,7 @@ var EMAILS = {
         + '<p><a href="' + QUA.huongDanApp + '" style="' + BTN_ + '">▶️ Xem video hướng dẫn</a></p>'
         // Bước 4: quà + workbook
         + '<h3 style="color:#0B2A5B;margin:22px 0 6px">④ Nhận quà đồng hành</h3>'
-        + '<p style="margin:0 0 6px">📘 <b>Workbook Bản Đồ Dòng Tiền 21 ngày</b></p>'
+        + '<p style="margin:0 0 6px">📘 <b>Workbook Bản Đồ Dòng Tiền</b></p>'
         + '<p style="margin:0 0 6px">💪 <b>Luyện nội lực cùng chuyên gia mỗi ngày</b> <span style="font-size:13px;color:#6b7280">(Ban tổ chức sẽ thông báo trong khóa học)</span></p>'
         + '<p style="margin:0 0 8px">🎁 <b>3 phần quà</b>: Bộ công cụ, Ebook và Sổ thực hành</p>'
         + '<p><a href="' + QUA.workbook + '" style="' + BTN_ + '">📘 Tải Workbook</a> &nbsp; '
@@ -524,11 +524,11 @@ function thuCapQuyenApp() {
 function thuMailXacNhan21() {
   var r = [];
   r[COL['Họ và tên'] - 1] = 'Học Viên Thử';
-  r[COL['Khoá học'] - 1] = 'Bản Đồ Dòng Tiền 21 ngày';
+  r[COL['Khoá học'] - 1] = 'Bản Đồ Dòng Tiền 10 tuần';
   r[COL['Mã đơn'] - 1] = 'XEM-THU';
   r[COL['Gmail'] - 1] = Session.getActiveUser().getEmail();
   r[COL['Số điện thoại'] - 1] = '';
-  console.log(sendConfirm_(r, 'WIF21', 2499000, true));
+  console.log(sendConfirm_(r, 'WIF21', 3890000, true));
 }
 
 // Chạy thử trong trình soạn Apps Script: tạo 1 đơn mẫu rồi giả lập thanh toán SePay.

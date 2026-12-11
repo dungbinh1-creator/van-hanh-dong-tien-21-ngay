@@ -1,10 +1,10 @@
-/* Lớp khai giảng: đồng hồ đếm ngược, số suất ưu đãi còn lại, đổi giá khi hết suất, đóng đăng ký sau giờ khai giảng, nút thêm vào lịch. */
+/* Lớp khai giảng: đồng hồ đếm ngược, một mức học phí duy nhất (K02), đóng đăng ký sau giờ khai giảng, nút thêm vào lịch. */
 (function () {
   var C = window.WIF_CONFIG, L = C && C.launch;
   if (!L) return;
   var start = new Date(L.start).getTime();
-  var course = C.courses[L.course], earlyPrice = course.price;
-  var seatsLeft = null, applied = null, tickTimer = null;
+  var course = C.courses[L.course];
+  var applied = null, tickTimer = null;
 
   function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function vnd(n) { return n.toLocaleString('vi-VN').replace(/,/g, '.') + 'đ'; }
@@ -12,15 +12,13 @@
   function setText(sel, v) { $$(sel).forEach(function (el) { el.textContent = v; }); }
   function setHidden(sel, h) { $$(sel).forEach(function (el) { el.hidden = h; }); }
 
-  // Xem thử trên máy: ?xem=con-suat, ?xem=het-suat hoặc ?xem=da-khai-giang (chỉ chạy ở localhost)
+  // Xem thử trên máy: ?xem=da-khai-giang (chỉ chạy ở localhost)
   var preview = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? new URLSearchParams(location.search).get('xem') : null;
   function now() { return preview === 'da-khai-giang' ? start + 1000 : Date.now(); }
-  if (preview === 'het-suat') seatsLeft = 0;
-  if (preview === 'con-suat') seatsLeft = 12;
 
+  // K02: một mức học phí duy nhất, không còn suất ưu đãi. Trạng thái chỉ còn 'open' hoặc 'closed'.
   function state() {
-    if (now() >= start) return 'closed';
-    return seatsLeft === 0 ? 'full' : 'early';
+    return now() >= start ? 'closed' : 'open';
   }
 
   /* ---------- Nhãn nút đăng ký ---------- */
@@ -31,32 +29,20 @@
     if (a.dataset.label == null) a.dataset.label = t.nodeValue;
     var base = a.dataset.label, tail = base.match(/\s*$/)[0], txt = base.trim();
     if (st === 'closed') txt = a.classList.contains('btn-lg') ? 'Đăng ký chờ lớp sau' : 'Đăng ký lớp sau';
-    else if (st === 'full') txt = txt.replace('giá ưu đãi', 'tham gia');
     t.nodeValue = txt + tail;
   }
 
   /* ---------- Áp trạng thái lên trang ---------- */
   function apply() {
     var st = state();
-    var known = seatsLeft !== null;
-    setText('[data-seats-left]', known ? seatsLeft : L.earlySeats);
-    setHidden('[data-seats-line]', !(known && st === 'early'));
-    setText('[data-seats-text]', st === 'full' ? 'Đã hết ' + L.earlySeats + ' suất ưu đãi'
-      : known ? 'Còn ' + seatsLeft + '/' + L.earlySeats + ' suất giá ưu đãi' : 'Cho ' + L.earlySeats + ' suất đầu tiên');
-    var short = st === 'full' ? 'Học phí ' + vnd(L.fullPrice) : (known && st === 'early' ? 'Còn ' + seatsLeft + '/' + L.earlySeats + ' suất ưu đãi' : '');
-    setText('[data-seats-short]', short);
-    setHidden('[data-seats-short]', !short || st === 'closed');
+    setHidden('[data-seats-short]', true);
 
     if (st === applied) return;
     applied = st;
     C.state = st;
-    course.price = st === 'full' ? L.fullPrice : earlyPrice;
 
     setText('[data-l-amount]', vnd(course.price));
-    setText('[data-l-plabel]', st === 'early' ? 'Giá ưu đãi' : 'Học phí');
-    setHidden('[data-l-was]', st !== 'early');
-    setHidden('[data-l-early]', st !== 'early');
-    setHidden('[data-l-full]', st !== 'full');
+    setText('[data-l-plabel]', 'Học phí');
     setHidden('[data-l-closed]', st !== 'closed');
     setHidden('[data-l-price], [data-l-perks], [data-l-open]', st === 'closed');
     setHidden('[data-cd-label], .cd-clock', st === 'closed');
@@ -66,14 +52,14 @@
     // Form đăng ký
     var closed = st === 'closed';
     setText('#reg-title', closed ? 'Đăng ký chờ lớp sau' : 'Đăng ký tham gia');
-    setText('#reg-sub', closed ? 'Lớp khai giảng 23/11/2026 đã bắt đầu. Bạn để lại thông tin để được báo lịch lớp tiếp theo.'
-      : 'Điền thông tin bên dưới. Sau khi gửi, mã VietQR thanh toán sẽ hiện ngay. Khai giảng 20h thứ Hai 23/11/2026.');
+    setText('#reg-sub', closed ? 'Lớp khai giảng 6/1/2027 đã bắt đầu. Bạn để lại thông tin để được báo lịch lớp tiếp theo.'
+      : 'Điền thông tin bên dưới. Sau khi gửi, mã VietQR thanh toán sẽ hiện ngay. Khai giảng 20h thứ Tư 6/1/2027.');
     setHidden('#reg-opts, #reg-total, .reg-dots', closed);
     setText('#reg-submit', closed ? 'Gửi thông tin' : 'Gửi thông tin và nhận mã QR');
     var price = document.getElementById('reg-price');
     if (price) price.textContent = course.price.toLocaleString('vi-VN').replace(/,/g, '.') + ' VND';
 
-    setText('[data-lbar-t]', closed ? 'Đã khai giảng 23/11' : 'Khai giảng 20h 23/11 sau');
+    setText('[data-lbar-t]', closed ? 'Đã khai giảng 6/1' : 'Khai giảng 20h 6/1 sau');
     if (closed) setText('[data-lbar-c]', 'Nhận lịch lớp sau');
   }
 
@@ -84,19 +70,6 @@
     setText('[data-cd-d]', pad(d)); setText('[data-cd-h]', pad(h)); setText('[data-cd-m]', pad(m)); setText('[data-cd-s]', pad(s));
     if (left > 0) setText('[data-lbar-c]', d + ' ngày ' + pad(h) + ':' + pad(m) + ':' + pad(s));
     if (left <= 0) { clearInterval(tickTimer); apply(); }
-  }
-
-  /* ---------- Số suất còn lại (đếm đơn Đã thanh toán trên Sheet) ---------- */
-  function loadSeats() {
-    if (preview || !C.appsScriptUrl || state() === 'closed') return;
-    fetch(C.appsScriptUrl + '?action=seats')
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (!d || typeof d.left !== 'number') return; // Apps Script chưa có bản mới thì giữ chữ mặc định
-        seatsLeft = Math.max(0, Math.min(L.earlySeats, d.left));
-        apply();
-      })
-      .catch(function () {});
   }
 
   /* ---------- Thanh dính dưới màn hình ---------- */
@@ -120,10 +93,10 @@
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//WI.FINANCE//Ban Do Dong Tien//VI', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
       'BEGIN:VEVENT', 'UID:wif21-' + cal.startUtc + '@wifinance.com.vn', 'DTSTAMP:' + stamp,
-      'DTSTART:' + cal.startUtc, 'DTEND:' + cal.endUtc, 'RRULE:' + cal.rrule,
+      'DTSTART:' + cal.startUtc, 'DTEND:' + cal.endUtc, 'RRULE:' + cal.rrule].concat(cal.exdate ? ['EXDATE:' + cal.exdate] : []).concat([
       'SUMMARY:' + cal.title, 'DESCRIPTION:' + details, 'URL:' + site,
       'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:Sắp vào lớp Bản Đồ Dòng Tiền', 'END:VALARM',
-      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      'END:VEVENT', 'END:VCALENDAR']).join('\r\n');
     $$('[data-ics]').forEach(function (a) {
       a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
       a.download = 'lich-hoc-ban-do-dong-tien.ics';
@@ -140,8 +113,6 @@
   apply();
   tick();
   if (state() !== 'closed') tickTimer = setInterval(tick, 1000);
-  loadSeats();
-  setInterval(loadSeats, 60000);
   initBar();
   initCalendar();
 })();
