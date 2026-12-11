@@ -51,7 +51,7 @@ var COURSES = {
 var LAUNCH = {
   code: 'WIF21',
   start: new Date('2027-01-06T20:00:00+07:00'), // Khai giảng K02. Sau mốc này, đăng ký mới ghi "Chờ lớp sau"
-  earlySeats: 0,                                 // K02 bỏ suất ưu đãi
+  earlySeats: 0,                                 // K02 một mức học phí cho mọi học viên
   fullPrice: 3890000                             // Bằng giá WIF21: mọi đơn đều 3.890.000đ
 };
 

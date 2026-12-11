@@ -16,7 +16,7 @@
   var preview = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? new URLSearchParams(location.search).get('xem') : null;
   function now() { return preview === 'da-khai-giang' ? start + 1000 : Date.now(); }
 
-  // K02: một mức học phí duy nhất, không còn suất ưu đãi. Trạng thái chỉ còn 'open' hoặc 'closed'.
+  // K02: một mức học phí duy nhất cho mọi học viên. Trạng thái chỉ còn 'open' hoặc 'closed'.
   function state() {
     return now() >= start ? 'closed' : 'open';
   }
@@ -89,7 +89,7 @@
   /* ---------- Thêm vào lịch ---------- */
   function initCalendar() {
     var cal = L.calendar, site = 'https://bandodongtien.wifinance.com.vn/';
-    var details = 'Link Zoom có trong email xác nhận gửi về Gmail của bạn. Hỗ trợ: Hotline 0948387418';
+    var details = 'Học 20h tối thứ Tư hằng tuần, 6/1 đến 17/3/2027 (nghỉ Tết tối 10/2/2027). Link Zoom có trong email xác nhận gửi về Gmail của bạn. Hỗ trợ: Hotline 0948387418';
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//WI.FINANCE//Ban Do Dong Tien//VI', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
       'BEGIN:VEVENT', 'UID:wif21-' + cal.startUtc + '@wifinance.com.vn', 'DTSTAMP:' + stamp,

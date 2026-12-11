@@ -20,7 +20,7 @@ window.WIF_CONFIG = {
   launch: {
     course: '21',
     start: '2027-01-06T20:00:00+07:00', // Giờ khai giảng K02, sau mốc này chỉ nhận đăng ký chờ lớp sau
-    earlySeats: 0,       // K02 bỏ suất ưu đãi
+    earlySeats: 0,       // K02 một mức học phí cho mọi học viên
     fullPrice: 3890000,  // Bằng price: mọi trạng thái đều 3.890.000đ
     // K02: 10 buổi Zoom 20h00–22h00 tối thứ Tư, 6/1–17/3/2027, nghỉ Tết tối 10/2/2027
     calendar: { title: 'Bản Đồ Dòng Tiền · Buổi học Zoom', startUtc: '20270106T130000Z', endUtc: '20270106T150000Z', rrule: 'FREQ=WEEKLY;BYDAY=WE;COUNT=11', exdate: '20270210T130000Z' }
